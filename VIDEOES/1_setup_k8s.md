@@ -186,6 +186,13 @@ multipass stop flowgrait-k8s-template
 
 ### Delete all k8s servers
 
+#### Check which will be deleted first
+
+```bash
+multipass list --format csv | awk -F, 'NR > 1 && $1 ~ /control-plane|worker/ {print $1}' | xargs -r echo multipass  delete --purge
+
+```
+
 ```bash
 multipass list --format csv | awk -F, 'NR > 1 && $1 ~ /control-plane|worker/ {print $1}' | xargs -r multipass  delete --purge
 
