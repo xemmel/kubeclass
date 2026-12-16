@@ -28,6 +28,8 @@ multipass shell kindserver
 
 ```bash
 
+sudo apt install util-linux-extra -y
+
 sudo apt install docker-buildx -y
 sudo usermod -aG docker $USER
 newgrp docker
