@@ -274,7 +274,8 @@ source ~/.bashrc
 # Cilium configuration
 API_SERVER_IP=$(hostname -I | awk '{print $1}')
 API_SERVER_PORT=6443
-CILIUM_VERSION=1.20.2
+CILIUM_VERSION=$(curl -fsSL https://api.github.com/repos/cilium/cilium/releases/latest |
+  jq -er '.tag_name | ltrimstr("v")')
 
 echo "Kubernetes API server: ${API_SERVER_IP}:${API_SERVER_PORT}"
 
