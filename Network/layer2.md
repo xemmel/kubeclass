@@ -8,6 +8,23 @@ multipass exec server2 -- ip -br link
 
 
 ```
+#### Set promics 
+
+##### on
+
+```bash
+multipass exec server3 -- sudo ip link set eth0 promisc on
+
+```
+
+
+##### off
+
+```bash
+multipass exec server3 -- sudo ip link set eth0 promisc off
+
+```
+
 
 
 #### Listen
