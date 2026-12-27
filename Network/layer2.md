@@ -53,7 +53,8 @@ mac = mac.replace(":", "") or "ffffffffffff"
 message = input("Message: ")
 
 destination = bytes.fromhex(mac)
-source = bytes.fromhex("52540055fd2d")
+with open("/sys/class/net/eth0/address") as f:
+    source = bytes.fromhex(f.read().strip().replace(":", ""))
 ethertype = bytes.fromhex("88b5")
 payload = message.encode("utf-8").ljust(46, b"\x00")
 
