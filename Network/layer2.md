@@ -1,4 +1,4 @@
-### Raw frames
+## Raw frames
 
 
 #### Get MAC address 
@@ -63,5 +63,54 @@ frame = destination + source + ethertype + payload
 s.send(frame)
 '
 
+
+```
+
+
+## ARP (Address Resolution Protocol)
+
+### View Network interfaces
+
+```bash
+ip -br link
+
+```
+
+### View ARP's (IPv4)
+
+```bash
+ip -4 neighbour show
+
+```
+
+### Remove an entry in ARP table
+
+```bash
+sudo ip -4 neighbour del 10.193.226.96 dev mpqemubrzone1
+
+```
+
+
+
+## Network namespaces
+
+### List
+
+```bash
+ip netns list
+
+```
+
+### Create
+
+```bash
+sudo ip netns add lab1
+
+```
+
+### Delete
+
+```bash
+sudo ip netns delete lab1
 
 ```
